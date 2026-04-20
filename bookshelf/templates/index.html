@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookShelf - Meus Livros</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 BookShelf</h1>
+        <p>Gerencie sua lista de livros lidos.</p>
+
+        <div class="form-container">
+            <form action="{{ url_for('adicionar') }}" method="POST">
+                <input type="text" name="titulo" placeholder="Título do Livro" required>
+                <input type="text" name="autor" placeholder="Autor" required>
+                <button type="submit">Adicionar Livro</button>
+            </form>
+        </div>
+
+        <ul class="lista-livros">
+            {% for livro in livros %}
+            <li>
+                <div class="livro-info">
+                    <strong>{{ livro.titulo }}</strong> - {{ livro.autor }}
+                </div>
+                <a href="{{ url_for('deletar', livro_id=livro.id) }}" class="btn-deletar">Excluir</a>
+            </li>
+            {% else %}
+            <li class="vazio">Nenhum livro na sua estante. Adicione um acima!</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
